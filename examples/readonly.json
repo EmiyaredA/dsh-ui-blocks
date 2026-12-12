@@ -1,0 +1,97 @@
+{
+  "op": "render",
+  "id": "exhibit",
+  "title": "资料一览",
+  "cards": [
+    {
+      "id": "photos",
+      "title": "三种光线",
+      "blocks": [
+        {
+          "type": "gallery",
+          "id": "refs",
+          "assets": [
+            {
+              "id": "dawn",
+              "name": "晨光.jpg",
+              "kind": "image",
+              "src": "examples/media/dawn.jpg",
+              "alt": "晨光.jpg · 群山环绕的湖面"
+            },
+            {
+              "id": "lake",
+              "name": "深蓝.jpg",
+              "kind": "image",
+              "src": "examples/media/lake.jpg",
+              "alt": "深蓝.jpg · 群山环绕的湖面"
+            },
+            {
+              "id": "dusk",
+              "name": "晚霞.jpg",
+              "kind": "image",
+              "src": "examples/media/dusk.jpg",
+              "alt": "晚霞.jpg · 群山环绕的湖面"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recording",
+      "title": "录音和视频",
+      "blocks": [
+        {
+          "type": "audio",
+          "id": "sound",
+          "assets": [
+            {
+              "id": "tone",
+              "name": "主题旋律.mp3",
+              "kind": "audio",
+              "src": "examples/media/tone.mp3"
+            }
+          ]
+        },
+        {
+          "type": "video",
+          "id": "film",
+          "assets": [
+            {
+              "id": "pan",
+              "name": "湖畔横移.mp4",
+              "kind": "video",
+              "src": "examples/media/pan.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "title": "时间表",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": ["起点", "终点", "内容"],
+          "rows": [
+            ["00:00", "00:12", "引入"],
+            ["00:12", "00:18", "主题"],
+            ["00:18", "01:00", "尾声"]
+          ]
+        },
+        {
+          "type": "media",
+          "id": "captions",
+          "assets": [
+            {
+              "id": "notes",
+              "name": "时间表.csv",
+              "kind": "file",
+              "src": "examples/media/cues.csv"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

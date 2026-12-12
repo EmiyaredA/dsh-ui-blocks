@@ -1,0 +1,117 @@
+{
+  "op": "render",
+  "id": "writing",
+  "title": "文案比较",
+  "mode": "instant",
+  "templates": {
+    "copy": [
+      {
+        "type": "heading",
+        "text": "{{data.topic}}"
+      },
+      {
+        "type": "radio",
+        "id": "tone",
+        "label": "预览版本",
+        "options": [
+          {
+            "value": "short",
+            "label": "精简"
+          },
+          {
+            "value": "full",
+            "label": "展开"
+          }
+        ],
+        "initial": "short"
+      },
+      {
+        "type": "text",
+        "when": {
+          "field": "tone",
+          "equals": "short"
+        },
+        "text": "{{data.short}}"
+      },
+      {
+        "type": "text",
+        "when": {
+          "field": "tone",
+          "equals": "full"
+        },
+        "text": "{{data.full}}"
+      },
+      {
+        "type": "input",
+        "id": "comment",
+        "label": "编辑意见",
+        "placeholder": "切换预览时保留输入"
+      }
+    ]
+  },
+  "cards": [
+    {
+      "id": "intro",
+      "title": "开场白",
+      "data": {
+        "topic": "湖边的早晨",
+        "short": "日出之前，出发。",
+        "full": "趁晨雾还没散去，在湖边等第一缕日光。"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "name": "copy"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "set",
+          "id": "expand",
+          "label": "展开全文",
+          "values": {
+            "tone": "full"
+          }
+        },
+        {
+          "kind": "request",
+          "id": "rewrite",
+          "label": "请 AI 改写",
+          "include": ["tone", "comment"]
+        },
+        {
+          "kind": "submit",
+          "id": "save",
+          "label": "采用"
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "title": "结束语",
+      "data": {
+        "topic": "傍晚返程",
+        "short": "日落，归家。",
+        "full": "湖面收起最后一缕夕阳，我们沿着来时的小路回家。"
+      },
+      "blocks": [
+        {
+          "type": "template",
+          "name": "copy"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reject",
+          "id": "reject",
+          "label": "拒绝"
+        },
+        {
+          "kind": "submit",
+          "id": "apply",
+          "label": "确认采用"
+        }
+      ]
+    }
+  ]
+}

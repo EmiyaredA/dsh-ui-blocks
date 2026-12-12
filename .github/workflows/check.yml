@@ -1,0 +1,39 @@
+name: Check UI Blocks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Browser interaction tests
+        run: npm run test:browser
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Build the installable tarball
+        run: npm pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsh-ui-blocks
+          path: dsh-ui-blocks-*.tgz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failure
+          path: .local/browser-failure.png
+          include-hidden-files: true
+          if-no-files-found: ignore

@@ -1,0 +1,70 @@
+{
+  "op": "render",
+  "id": "covers",
+  "mode": "instant",
+  "title": "封面选择",
+  "cards": [
+    {
+      "id": "hero",
+      "title": "选择一张主图",
+      "blocks": [
+        {
+          "type": "gallery",
+          "id": "covers",
+          "label": "候选图",
+          "assets": [
+            {
+              "id": "dawn",
+              "name": "晨光.jpg",
+              "kind": "image",
+              "src": "examples/media/dawn.jpg",
+              "alt": "晨光.jpg · 群山环绕的湖面"
+            },
+            {
+              "id": "lake",
+              "name": "深蓝.jpg",
+              "kind": "image",
+              "src": "examples/media/lake.jpg",
+              "alt": "深蓝.jpg · 群山环绕的湖面"
+            },
+            {
+              "id": "dusk",
+              "name": "晚霞.jpg",
+              "kind": "image",
+              "src": "examples/media/dusk.jpg",
+              "alt": "晚霞.jpg · 群山环绕的湖面"
+            }
+          ],
+          "initial": ["dawn"],
+          "selectable": true,
+          "required": true,
+          "annotate": true
+        },
+        {
+          "type": "input",
+          "id": "note",
+          "label": "修改意见",
+          "placeholder": "框选要调整的区域，写下你的要求"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "request",
+          "id": "review",
+          "label": "请 AI 检查",
+          "include": ["note", "covers"]
+        },
+        {
+          "kind": "reject",
+          "id": "reject",
+          "label": "拒绝"
+        },
+        {
+          "kind": "submit",
+          "id": "apply",
+          "label": "确认采用"
+        }
+      ]
+    }
+  ]
+}

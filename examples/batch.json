@@ -1,0 +1,118 @@
+{
+  "op": "render",
+  "id": "agenda",
+  "mode": "batch",
+  "title": "活动安排",
+  "cards": [
+    {
+      "id": "visit",
+      "title": "预约信息",
+      "blocks": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "name",
+              "label": "称呼",
+              "placeholder": "请填写",
+              "required": true
+            },
+            {
+              "type": "number",
+              "id": "people",
+              "label": "人数",
+              "initial": 2,
+              "min": 1,
+              "max": 8,
+              "step": 1,
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "radio",
+          "id": "slot",
+          "label": "到达时间",
+          "options": [
+            {
+              "value": "morning",
+              "label": "上午 10:00"
+            },
+            {
+              "value": "noon",
+              "label": "下午 14:00"
+            },
+            {
+              "value": "night",
+              "label": "傍晚 18:00"
+            }
+          ],
+          "initial": "noon"
+        },
+        {
+          "type": "checkbox",
+          "id": "notify",
+          "label": "需要行前提醒",
+          "initial": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reject",
+          "id": "decline",
+          "label": "不参加"
+        },
+        {
+          "kind": "submit",
+          "id": "yes",
+          "label": "确定预约"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "title": "导览偏好",
+      "blocks": [
+        {
+          "type": "multiselect",
+          "label": "感兴趣的主题",
+          "id": "topics",
+          "initial": ["nature"],
+          "options": [
+            {
+              "value": "nature",
+              "label": "自然观察"
+            },
+            {
+              "value": "history",
+              "label": "地方史"
+            },
+            {
+              "value": "craft",
+              "label": "手作体验"
+            }
+          ]
+        },
+        {
+          "type": "textarea",
+          "label": "补充说明",
+          "id": "note",
+          "placeholder": "写下其他需求"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reject",
+          "id": "skip",
+          "label": "跳过"
+        },
+        {
+          "kind": "submit",
+          "id": "keep",
+          "label": "保存偏好"
+        }
+      ]
+    }
+  ]
+}

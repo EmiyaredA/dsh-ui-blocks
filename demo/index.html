@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>UI Blocks · 本地预览</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: light-dark(#f6f8f7, #141718);
+        color: light-dark(#232927, #ebefed);
+        font:
+          14px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      #demo {
+        max-width: 744px;
+        padding: 28px 22px 48px;
+        margin: auto;
+      }
+      #demo > header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      #demo h1 {
+        font-size: 18px;
+        font-weight: 650;
+        margin: 0;
+        letter-spacing: -0.5px;
+      }
+      #demo header span,
+      footer {
+        font-size: 12px;
+        opacity: 0.73;
+      }
+      header button,
+      nav button,
+      .demo-editor button {
+        cursor: pointer;
+        border-radius: 7px;
+        border: 1px solid #80908a45;
+        background: transparent;
+        color: inherit;
+        padding: 7px 11px;
+        font: inherit;
+        font-size: 13px;
+      }
+      header button {
+        margin-left: auto;
+      }
+      nav {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        margin: 0 -5px 24px;
+      }
+      nav button {
+        border-color: transparent;
+        padding: 6px 9px;
+      }
+      nav [aria-pressed='true'],
+      nav button:hover,
+      header button:hover,
+      .demo-editor button:hover {
+        background: light-dark(#e0ede9, #203f38);
+        color: light-dark(#086655, #8bdfc5);
+      }
+      .demo-editor {
+        margin: 22px 0;
+        border-top: 1px solid #80908a45;
+        padding-top: 15px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 13px;
+      }
+      .demo-editor textarea,
+      .demo-packet {
+        display: block;
+        max-width: 100%;
+        width: 100%;
+        margin: 10px 0;
+        resize: vertical;
+        border: 1px solid #80908a55;
+        background: light-dark(white, #202324);
+        color: inherit;
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+        padding: 12px;
+        border-radius: 10px;
+      }
+      .demo-packet {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .demo-error {
+        color: light-dark(#a43a25, #ffb096);
+      }
+      @media (max-width: 480px) {
+        #demo {
+          padding: 17px 10px;
+        }
+        nav {
+          gap: 2px;
+          margin-bottom: 14px;
+        }
+        nav button {
+          padding: 5px 7px;
+        }
+        #demo header span {
+          max-width: 110px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="demo"></main>
+    <script src="/ui.js"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "op": "render",
+  "id": "segments",
+  "title": "音视频标记",
+  "mode": "batch",
+  "cards": [
+    {
+      "id": "audio",
+      "title": "标记一段声音",
+      "blocks": [
+        {
+          "type": "audio",
+          "id": "clip",
+          "assets": [
+            {
+              "id": "tone",
+              "name": "主题旋律.mp3",
+              "kind": "audio",
+              "src": "examples/media/tone.mp3"
+            }
+          ],
+          "annotate": true
+        },
+        {
+          "type": "input",
+          "label": "片段说明",
+          "id": "note",
+          "placeholder": "输入时间或拖动手柄选择片段"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reject",
+          "id": "skip",
+          "label": "跳过"
+        },
+        {
+          "kind": "submit",
+          "id": "pick",
+          "label": "选用片段"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "title": "标记一段画面",
+      "blocks": [
+        {
+          "type": "video",
+          "id": "clip",
+          "assets": [
+            {
+              "id": "pan",
+              "name": "湖畔横移.mp4",
+              "kind": "video",
+              "src": "examples/media/pan.mp4"
+            }
+          ],
+          "annotate": true
+        },
+        {
+          "type": "input",
+          "label": "片段说明",
+          "id": "note",
+          "placeholder": "输入时间或拖动手柄选择片段"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reject",
+          "id": "skip",
+          "label": "跳过"
+        },
+        {
+          "kind": "submit",
+          "id": "pick",
+          "label": "选用片段"
+        }
+      ]
+    }
+  ]
+}

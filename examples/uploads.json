@@ -1,0 +1,57 @@
+{
+  "op": "render",
+  "id": "uploads",
+  "mode": "instant",
+  "title": "混合素材",
+  "cards": [
+    {
+      "id": "references",
+      "title": "添加参考资料",
+      "description": "在这里选择或拖入文件。粘贴前请先点一下素材区。",
+      "blocks": [
+        {
+          "type": "files",
+          "id": "refs",
+          "label": "参考资料",
+          "assets": [
+            {
+              "id": "lake",
+              "name": "深蓝.jpg",
+              "kind": "image",
+              "src": "examples/media/lake.jpg",
+              "alt": "深蓝.jpg · 群山环绕的湖面"
+            }
+          ],
+          "multiple": true,
+          "accept": ["image", "audio", "video", "file"],
+          "annotate": true,
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "note",
+          "label": "备注",
+          "initial": "保留完整素材"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "reset",
+          "id": "clear",
+          "label": "重置"
+        },
+        {
+          "kind": "request",
+          "id": "text",
+          "label": "只检查备注",
+          "include": ["note"]
+        },
+        {
+          "kind": "submit",
+          "id": "send",
+          "label": "发送所选"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "op": "render",
+  "id": "html",
+  "title": "自定义 HTML",
+  "mode": "instant",
+  "cards": [
+    {
+      "id": "poster",
+      "title": "活动邀请函",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<section style=\"display:grid;gap:14px\"><div style=\"display:flex;flex-direction:column;gap:9px;background-color:#213e39;color:#faf2de;padding:22px;border-radius:12px\"><small style=\"letter-spacing:3px;color:#b7e1d0\" data-text=\"data.place\"></small><h2 style=\"font-size:26px;font-weight:500\" data-text=\"title\"></h2><div data-visible=\"badge\">周末限定 · 免费入场</div></div><label>活动标题<input data-field=\"title\" maxlength=\"80\"></label><label><input type=\"checkbox\" data-field=\"badge\"> 显示入场信息</label></section>",
+          "fields": [
+            {
+              "type": "input",
+              "label": "活动标题",
+              "id": "title",
+              "initial": "一起去湖边听风",
+              "required": true
+            },
+            {
+              "type": "checkbox",
+              "label": "显示入场信息",
+              "id": "badge",
+              "initial": true
+            }
+          ]
+        }
+      ],
+      "data": {
+        "place": "湖畔小剧场  /  OPEN AIR"
+      },
+      "actions": [
+        {
+          "kind": "reset",
+          "id": "reset",
+          "label": "恢复默认"
+        },
+        {
+          "kind": "request",
+          "id": "improve",
+          "label": "请 AI 润色"
+        },
+        {
+          "kind": "submit",
+          "id": "done",
+          "label": "确认邀请函"
+        }
+      ]
+    }
+  ]
+}

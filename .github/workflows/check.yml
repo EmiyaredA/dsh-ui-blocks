@@ -29,18 +29,18 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
       - name: Build the installable tarball
         run: npm pack
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: dsh-ui-blocks
           path: dsh-ui-blocks-*.tgz
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ui-blocks-demo
           path: .local/release/ui-blocks-demo.html
           include-hidden-files: true
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: browser-failure

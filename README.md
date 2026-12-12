@@ -10,7 +10,9 @@ UI Blocks 只管理界面、绑定、草稿和事件。每个应用自行定义�
 
 ## 先试一下
 
-需要 Node.js 22.19+。在本地预览七个示例，无需模型或 API 密钥。
+可以在 [GitHub Actions](https://github.com/EmiyaredA/dsh-ui-blocks/actions/workflows/check.yml) 打开最近一次成功的构建，下载 `ui-blocks-demo`，解压后直接打开 `ui-blocks-demo.html`。单文件内含全部七个示例和素材，运行时无需联网。同一页面的 `dsh-ui-blocks` 压缩包中是可安装的 `.tgz`。GitHub 下载构建产物需要登录。
+
+从源码运行需要 Node.js 22.19+。预览不需要模型或 API 密钥。
 
 ```sh
 git clone https://github.com/EmiyaredA/dsh-ui-blocks.git
@@ -103,6 +105,7 @@ AI 可在正文引用 `[feedback/note]`。输入和标记都先留在本地。�
 npm ci
 npm run check
 npm run test:browser
+npm run test:offline
 npm run test:dsh
 npm run test:install
 ```
@@ -111,6 +114,8 @@ npm run test:install
 | --- | --- |
 | `npm run check` | TypeScript 检查、单元测试、打包、生成类型和 JSON Schema |
 | `npm run test:browser` | 在本地浏览器检查示例、草稿、媒体和 HTML 隔离 |
+| `npm run demo:offline` | 生成 `.local/release/ui-blocks-demo.html`，可用浏览器直接打开 |
+| `npm run test:offline` | 以文件方式加载单页，在阻断 HTTP 和 HTTPS 的环境中测试全部交互 |
 | `npm run test:dsh` | 从源码构建，连接临时 DSH Web，使用本地模拟模型验证真实会话 |
 | `npm run test:install` | 制作并检查安装包，在临时 DSH 配置中调用官方 CLI 安装，再运行会话验收 |
 

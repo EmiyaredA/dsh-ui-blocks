@@ -15,6 +15,9 @@ import uploads from '../examples/uploads.json'
 import html from '../examples/html.json'
 import readonly from '../examples/readonly.json'
 
+const embedded: Record<string, { type: string; data: string }> | null = JSON.parse(
+  document.getElementById('examples')?.textContent ?? 'null',
+)
 const style = document.createElement('style')
 style.textContent = css
 document.head.appendChild(style)
@@ -60,6 +63,12 @@ function Playground({ id }: { id: string }) {
       async read(asset, signal) {
         if (!asset.src.startsWith('examples/media/'))
           throw new Error('预览只允许 examples/media 中的示例素材')
+        if (embedded) {
+          const entry = embedded[asset.src]
+          if (!entry) throw new Error('找不到素材')
+          signal.throwIfAborted()
+          return new Blob([Uint8Array.from(atob(entry.data), (c) => c.charCodeAt(0))], { type: entry.type })
+        }
         const res = await fetch('/' + asset.src, { signal })
         if (!res.ok) throw new Error('找不到素材')
         return res.blob()

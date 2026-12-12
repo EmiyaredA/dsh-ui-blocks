@@ -65,6 +65,8 @@
     "test:install": "node tests/packed.mjs",
     "test:dsh": "npm run build && node tests/dsh.mjs",
     "dev": "node scripts/preview.mjs",
+    "demo:offline": "node scripts/preview.mjs --offline",
+    "test:offline": "node tests/browser.mjs --offline",
     "check": "npm run typecheck && npm test && npm run build",
     "prepack": "npm run build"
   },

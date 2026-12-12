@@ -1,9 +1,11 @@
 import { mkdir, readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { browser } from './fixture.mjs'
-import { preview } from '../scripts/preview.mjs'
+import { pathToFileURL } from 'node:url'
+import { preview, offline } from '../scripts/preview.mjs'
 await mkdir('.local', { recursive: true })
-const server = await preview()
+const local = process.argv.includes('--offline')
+const server = local ? { url: pathToFileURL(await offline()).href, stop() {} } : await preview()
 let chrome, p
 const errors = []
 const take = async (name) =>
@@ -12,7 +14,7 @@ const pick = (name, root = p) => root.getByRole('button', { name, exact: true })
 const label = (name, root = p) => root.getByLabel(name, { exact: true })
 const packet = () => p.locator('.demo-packet')
 async function goto(id) {
-  await p.goto(server.url + '/#' + id)
+  await p.goto(server.url + '#' + id)
   await p.locator('nav button[aria-pressed=true]').waitFor()
   await p.locator('[data-uib]').waitFor()
 }
@@ -73,6 +75,11 @@ try {
   p.on('console', (m) => {
     if (m.type() === 'error') console.log('console', m.text().slice(0, 250))
   })
+  if (local)
+    await p.route(/^https?:/, (route) => {
+      errors.push('unexpected network access')
+      return route.abort()
+    })
   await goto('gallery')
   const plane = p.locator('.uib-plane').first()
   await plane.locator('img').evaluate((img) => img.decode())

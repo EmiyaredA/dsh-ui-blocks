@@ -128,12 +128,17 @@ try {
   const covers = group('covers')
   const button = (container, name) => container.getByRole('button', { name, exact: true })
   await covers.waitFor()
-  await covers.locator('.uib-plane img').waitFor()
+  // The preview element mounts before its intrinsic dimensions are available.
+  // Keyboard annotation requires a decoded image to set the pixel coordinate basis.
+  const markPicture = async (scope) => {
+    const plane = scope.locator('.uib-plane')
+    await plane.locator('img').evaluate((image) => image.decode())
+    await plane.press('Enter')
+    await plane.locator('.uib-rect').waitFor()
+  }
   await covers.getByLabel('修改意见').fill('保留右侧的光线')
   await covers.scrollIntoViewIfNeeded()
-  await covers.locator('.uib-plane').focus()
-  await p.keyboard.press('Enter')
-  await covers.locator('.uib-rect').waitFor()
+  await markPicture(covers)
   await p.screenshot({ path: '.local/dsh-gallery.png' })
   await button(covers, '请 AI 检查').click()
   await p.locator('[data-uib="covers"][data-rev="2"]').waitFor()
@@ -197,9 +202,7 @@ try {
     assert.ok(Math.abs(duration - 60) < 0.15)
   }
   await button(upload, '预览 2 · dawn.jpg').click()
-  await upload.locator('.uib-plane').focus()
-  await p.keyboard.press('Enter')
-  await upload.locator('.uib-rect').waitFor()
+  await markPicture(upload)
   await button(upload, '发送所选').click()
   await p.getByText('已收到选择 5', { exact: true }).waitFor()
   assert.match(replies[4], /pan.mp4/)

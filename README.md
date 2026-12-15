@@ -113,6 +113,7 @@ npm run test:install
 | 命令 | 内容 |
 | --- | --- |
 | `npm run check` | TypeScript 检查、单元测试、打包、生成类型和 JSON Schema |
+| `npm run test:player` | 在真实 React／Chrome 中控制媒体播放承诺，核对改选段、取消、暂停、结尾与卸载的时序 |
 | `npm run test:browser` | 在本地浏览器检查示例、草稿、媒体和 HTML 隔离 |
 | `npm run demo:offline` | 生成 `.local/release/ui-blocks-demo.html`，可用浏览器直接打开 |
 | `npm run test:offline` | 以文件方式加载单页，在阻断 HTTP 和 HTTPS 的环境中测试全部交互 |

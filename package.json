@@ -68,7 +68,8 @@
     "demo:offline": "node scripts/preview.mjs --offline",
     "test:offline": "node tests/browser.mjs --offline",
     "check": "npm run typecheck && npm test && npm run build",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "test:player": "node tests/player.browser.mjs"
   },
   "dependencies": {
     "parse5": "^7.3.0",

@@ -15,15 +15,26 @@ type Props = {
 export function Player({ src, name, video, span, change, fail }: Props) {
   const [duration, measure] = useState(0)
   const [playing, playingSegment] = useState(false)
+  const [pending, preparing] = useState(false)
   const [warning, warn] = useState('')
   const player = useRef<HTMLMediaElement | null>(null)
+  const request = useRef(0)
+  const owned = useRef<HTMLMediaElement>()
   const start = span?.startMs ?? 0,
     end = span?.endMs ?? duration
+  function cancelSegment() {
+    request.current++
+    const node = owned.current
+    owned.current = undefined
+    node?.pause()
+  }
   const reset = () => {
-    if (playing) player.current?.pause()
+    cancelSegment()
+    preparing(false)
     playingSegment(false)
     warn('')
   }
+  useEffect(() => cancelSegment, [src])
   function modify(a: number, b: number) {
     reset()
     try {
@@ -40,7 +51,7 @@ export function Player({ src, name, video, span, change, fail }: Props) {
     function check() {
       if (!node) return
       if (node.currentTime * 1000 >= end || node.ended) {
-        node.pause()
+        cancelSegment()
         node.currentTime = end / 1000
         playingSegment(false)
         return
@@ -62,18 +73,33 @@ export function Player({ src, name, video, span, change, fail }: Props) {
       const seconds = e.currentTarget.duration
       if (Number.isFinite(seconds) && seconds > 0) measure(Math.round(seconds * 1000))
     },
-    onPause: () => playingSegment(false),
+    onPause: (event: React.SyntheticEvent<HTMLMediaElement>) => {
+      // A queued pause from an older intent must not cancel a newer play.
+      if (!event.currentTarget.paused) return
+      if (owned.current === event.currentTarget) cancelSegment()
+      preparing(false)
+      playingSegment(false)
+    },
     onError: fail,
   }
   async function play() {
-    if (!player.current) return
+    const node = player.current
+    if (!node) return
+    const stopping = !!owned.current
     reset()
-    if (playing) return
+    if (stopping) return
+    const attempt = request.current
+    owned.current = node
+    preparing(true)
     try {
-      player.current.currentTime = start / 1000
-      await player.current.play()
+      node.currentTime = start / 1000
+      await node.play()
+      if (request.current !== attempt || owned.current !== node) return
+      preparing(false)
       playingSegment(true)
     } catch {
+      if (request.current !== attempt || owned.current !== node) return
+      reset()
       warn('无法播放此片段，请检查媒体编码')
     }
   }
@@ -156,8 +182,8 @@ export function Player({ src, name, video, span, change, fail }: Props) {
             {input('起点', start, true)}
             {input('终点', end, false)}
             <button type="button" className="uib-soft" onClick={play}>
-              {playing ? <Pause /> : <Play />}
-              {playing ? '暂停' : '回放选段'}
+              {playing || pending ? <Pause /> : <Play />}
+              {pending ? '取消回放' : playing ? '暂停' : '回放选段'}
             </button>
             {span && (
               <button
